@@ -1,18 +1,18 @@
 ---
 name: review-style
-description: A skill for reviewing technical writing and code comments.
+description: Use after drafting or editing prose — READMEs, design docs, specs, commit messages, PR descriptions, code comments, or a long chat reply — to remove figurative language, unearned emphasis, anthropomorphism, and filler framing. Also use when asked to review or tighten technical writing.
 user-invocable: true
 ---
 
-# style-filter
+# review-style
 
-A revision pass for technical writing and code comments
+A revision pass for technical writing and code comments.
 
 ## When to run it
 
 On every draft of prose you wrote: chat replies, design docs, specs, READMEs, commit bodies, code comments.
 
-Run it on the lines you wrote in this change, not on the whole file. Reflowing untouched paragraphs makes 
+Run it on the lines you wrote in this change, not on the whole file. Reflowing untouched paragraphs makes
 the diff unreadable, which is the thing this pass is for.
 
 ## When not to run it
@@ -43,15 +43,14 @@ states elsewhere how many objects are affected. Replace "lane" everywhere.
 
 ### Bold names, not arguments
 
-Bold a field names, values, counts.
+Bold field names, values and counts.
 
 A bolded sentence you would have to defend is an argument. Unbold it, or cut it if the surrounding text already makes the
 point.
 
 Emphasis asserted in the abstract is the same failure without the markup: *has to be real*, *this matters*, *is critical*.
-These claim importance without naming what is important. Emphasis must land on a concrete claim, and should be rare enough 
+These claim importance without naming what is important. Emphasis must land on a concrete claim, and should be rare enough
 to mean something.
-
 
 ### Avoid anthropomorphizing
 
@@ -62,14 +61,14 @@ a prefix earns its place -> a prefix is only useful where...
 the wrapper wants a name -> the wrapper requires a name  
 helm stops deciding anything -> helm is a renderer and doesn't contain any logic
 
-Say what the tool is, not what it wants. Code and prose do not earn, want, deserve, choose or decide:
+Say what the tool is, not what it wants. Code and prose do not earn, want, deserve, choose or decide.
 
 Documents reference, cite, point to or list. They don't *name*, unless they're declaring a name.
 
 ### Requirements
 
-When documenting technical requirements, use *must*, *should* and *can* and their negations *must not*,
-*should not*, *can not*, in the RFC 2119 sense. Use best judgement to decide on casing.
+When documenting technical requirements, use *must*, *should* and *may* and the negations *must not* and *should not*,
+in the RFC 2119 sense. Use best judgement to decide on casing.
 
 ### Omit fragmented frames
 

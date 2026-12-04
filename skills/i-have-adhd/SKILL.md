@@ -78,8 +78,6 @@ A change set does one thing. A drive-by cleanup spotted while fixing a bug is a 
 Bad: "Fixed the nil deref. Also renamed the package and dropped the unused import."
 Good: "Fixed the nil deref at `store.go:88`. Parked: unused import in the same file."
 
-When the work genuinely is several discrete changes, use the pickme skill to keep them separate in git.
-
 ### 6. Park concerns, do not chase them
 
 A concern found mid-task goes in `TODO-llm.txt` at the repo root, one line, with a `file:line` where one applies. Append only.

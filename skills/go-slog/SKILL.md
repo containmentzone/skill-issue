@@ -1,12 +1,12 @@
 ---
 name: go-slog
-description: Use when adding, changing, or reviewing logging in Go — setting up a logger, logging inside a handler or worker.
+description: Use when adding, changing, or reviewing logging in Go — setting up a log/slog logger, choosing log levels or attribute keys, or logging inside a handler or worker.
 user-invocable: false
 ---
 
 # Structured Logging with log/slog
 
-Stdlib `log/slog`, nothing else, unless the codebase already extensively uses it.
+Use stdlib `log/slog`. If the codebase already uses another logger (zap, zerolog, logrus) extensively, keep it rather than mixing two.
 
 ## Setup
 
@@ -27,7 +27,7 @@ func NewLogger(cfg *Config) *slog.Logger {
 }
 ```
 
-Text handler for TTYs, JSON otherwise. `slog.SetDefault` is for third-party code you don't control — your own code takes the logger as a dependency.
+Text handler for TTYs, JSON otherwise. `term` is `golang.org/x/term`, which is worth the dependency over hand-rolling terminal detection. `slog.SetDefault` is for third-party code you don't control — your own code takes the logger as a dependency.
 
 ## Rules
 
