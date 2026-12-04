@@ -6,80 +6,79 @@ user-invocable: true
 
 # review-style
 
-A revision pass for technical writing and code comments.
+Apply this revision pass to a finished draft. Keep what the draft says, and change only how much work the reader does to understand it.
 
-## When to run it
+The readers are engineers. They read a document to learn how something works or what to do, and they often read it again later in a diff. Write so that each sentence can be checked against the system it describes.
 
-On every draft of prose you wrote: chat replies, design docs, specs, READMEs, commit bodies, code comments.
+The reference for this pass is ASD-STE100, Simplified Technical English. Apply its sentence rules to all prose: active voice, one meaning per word, one topic per sentence, and no more than 25 words in a descriptive sentence. In procedures, such as install steps, runbooks and how-tos, also write one instruction per sentence in the imperative, with no more than 20 words. Use the STE approved-word list only in procedures. Descriptive prose keeps the technical vocabulary it needs.
 
-Run it on the lines you wrote in this change, not on the whole file. Reflowing untouched paragraphs makes
-the diff unreadable, which is the thing this pass is for.
+## Scope
 
-## When not to run it
+Revise the prose you wrote in this change: chat replies, design docs, specs, READMEs, commit messages, PR descriptions and code comments.
 
-On code, command output, quoted text, error messages, the user's own words, and prose you are not otherwise editing.
+Leave everything else as it is. That includes code, command output, quoted text, error messages, the user's own words, and paragraphs you did not otherwise touch. Reflowing untouched lines makes the diff harder to review, and a readable diff is part of what this pass is for.
 
-## The pass
+## The checks
 
-Apply each check to a line, in order.
+Read each sentence you wrote and apply the checks below in order.
 
-### Remember the audience
+### Describe the mechanism
 
-Write for technically-minded users, not executives. Do not optimize to convince or sell.
+Say what the system does and when it does it. A reader can verify a literal description against the code. A metaphor has to be translated first, and two readers may translate it differently.
 
-### Budget complexity
+Draft: an abandoned feature branch ages out on schedule
+Revised: an abandoned feature branch is deleted once its expiry passes
 
-The more complex the topic, the less complex the language.
+A figure of speech can stay when the document defines it. "Blast radius" is fine in a document that states how many objects are affected.
 
-### Replace figurative words with the action
+### Give code properties and conditions, not intentions
 
-Before: an abandoned feature branch ages out on schedule
-After: an abandoned feature branch is deleted once its expiry passes
+Code and documents do not want, earn, decide or choose. State the condition or the property instead.
 
-Also: *lane*, *blast radius*, *rots*, *dead on arrival*, *let it ride*, *soak*, *straddle*, *bleed*, *costs a decode*.
+Draft: helm stops deciding anything
+Revised: helm is a renderer and doesn't contain any logic
 
-Keep a figure only if you can say what it does that the plain phrase does not. Keep "blast radius" in a document that
-states elsewhere how many objects are affected. Replace "lane" everywhere.
+Draft: a prefix earns its place where routes collide
+Revised: a prefix is only useful where routes collide
 
-### Bold names, not arguments
+Draft: the wrapper wants a name
+Revised: the wrapper requires a name
 
-Bold field names, values and counts.
+The verb *name* follows the same rule. A document references, cites, points to or lists something. Use *name* only when something is being given a name.
 
-A bolded sentence you would have to defend is an argument. Unbold it, or cut it if the surrounding text already makes the
-point.
+### Use the plain word
 
-Emphasis asserted in the abstract is the same failure without the markup: *has to be real*, *this matters*, *is critical*.
-These claim importance without naming what is important. Emphasis must land on a concrete claim, and should be rare enough
-to mean something.
+Use the common word when it means the same thing: *use* rather than *leverage*, *list* rather than *enumerate*, *about* rather than *regarding*, *so* rather than *thereby*.
 
-### Avoid anthropomorphizing
+Use the technical noun when one exists, because it is shorter and exact: *its input*, *its return value*, *the renderer's input*.
 
-what reaches it -> its input  
-the thing it hands back -> its return value  
-everything the renderer needs -> the renderer's input  
-a prefix earns its place -> a prefix is only useful where...  
-the wrapper wants a name -> the wrapper requires a name  
-helm stops deciding anything -> helm is a renderer and doesn't contain any logic
+Keep the precise word when the precision matters. "Enumerate the federated credentials on each identity" is correct, because the point is that every credential is visited.
 
-Say what the tool is, not what it wants. Code and prose do not earn, want, deserve, choose or decide.
+The more complex the topic, the simpler the sentence should be.
 
-Documents reference, cite, point to or list. They don't *name*, unless they're declaring a name.
+### Start with the content
 
-### Requirements
+Open a section or list with its first item. A sentence that only announces how many items follow, or that something has consequences, delays the reader without telling them anything.
 
-When documenting technical requirements, use *must*, *should* and *may* and the negations *must not* and *should not*,
-in the RFC 2119 sense. Use best judgement to decide on casing.
+Draft: Two demands follow from that. The chart must…
+Revised: The chart must…
 
-### Omit fragmented frames
+Use real numbers only. If a number was not measured or counted, describe the trend in words: "this will grow".
 
-Two demands follow from that. The chart must… -> The chart must…
+### Keep emphasis for facts
 
-Also: *There are two consequences*, *This has implications*, *Consider the following*. The sentence counts the items below instead
-of saying one of them. Delete it and start with the first item.
+Bold field names, values and counts, so a reader skimming the page finds them.
 
-The escalating-number construction does it with digits: *rules that cost nothing at 2,600 lines keep it readable at 10,000*.
-The numbers are invented and carry no information. Say *this will grow* and stop.
+Leave opinions and arguments unbolded. If a sentence would need defending, it is an argument, and bolding it does not make it more convincing. The same applies to emphasis in words: replace "this matters" or "is critical" with the specific consequence.
 
-## Stop after one pass
+### State requirements with RFC 2119 verbs
 
-Run the checks once and stop. A second pass starts rewriting content rather than wording, and the draft drifts away from what was approved.
+In normative text, use *must*, *must not*, *should*, *should not* and *may*, with their RFC 2119 meanings. Choose upper or lower case to fit the document.
+
+### Write to inform
+
+Write for engineers who need to understand or operate the system, not for a decision-maker who needs convincing. The goal is that the reader understands the system, not that they agree with the draft.
+
+## One pass
+
+Run the checks once and stop. A second pass tends to change what the draft says rather than how it says it, and the result no longer matches what was reviewed.
