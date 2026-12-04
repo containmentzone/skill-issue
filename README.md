@@ -9,6 +9,8 @@ they told me i had to use this thing so i made it slightly less obnoxious to wor
 /plugin install skill-issue@skill-issue
 ```
 
+The plugin has no `version` field, so every commit to `main` is a new version. To receive updates automatically, turn on auto-update for this marketplace in `/plugin` under Marketplaces. Otherwise run `/plugin marketplace update skill-issue`.
+
 ## Skills
 
 | Skill | Loaded |
