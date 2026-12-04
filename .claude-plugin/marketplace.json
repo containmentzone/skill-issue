@@ -6,8 +6,7 @@
     "email": "git@acuteaura.net"
   },
   "metadata": {
-    "description": "aurelia's skill issue collection",
-    "version": "0.2.0"
+    "description": "aurelia's skill issue collection"
   },
   "plugins": [
     {

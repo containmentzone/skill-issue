@@ -45,17 +45,21 @@ assert.False(t, cache.Has("k"))
 
 The interface covers `Now`, `Since`, `Until`, `Sleep`, `After`, `NewTimer`, `NewTicker`, `AfterFunc` — enough that production code never imports `time` for anything but durations.
 
-**For code that blocks on the clock from another goroutine, `BlockUntil` first:**
+**For code that blocks on the clock from another goroutine, `BlockUntilContext` first:**
 
 ```go
-go worker.Run(ctx)            // calls clock.Sleep internally
-clock.BlockUntil(1)           // wait until the worker is actually waiting
-clock.Advance(time.Hour)      // now this cannot fire into the void
+go worker.Run(ctx)                                 // calls clock.Sleep internally
+require.NoError(t, clock.BlockUntilContext(ctx, 1)) // wait until the worker is actually waiting
+clock.Advance(time.Hour)                           // now this cannot fire into the void
 ```
 
-Without `BlockUntil`, `Advance` can run before the goroutine registers its waiter — the test then hangs or passes by luck. This is the single most common cause of a clockwork test that is flaky in CI only.
+Without it, `Advance` can run before the goroutine registers its waiter — the test then hangs or passes by luck. This is the single most common cause of a clockwork test that is flaky in CI only. Pass a context with a deadline (`t.Context()` plus a timeout) so a missing waiter fails the test instead of hanging it. `BlockUntil(n)` without a context is deprecated since clockwork v0.5.0.
 
-`clockwork.NewFakeClockAt(t)` pins a start time when the absolute date matters. `clockwork.WithTimeout(ctx, clock, d)` gives a context deadline driven by the fake clock.
+`clockwork.NewFakeClockAt(start)` pins a start time when the absolute date matters. `clockwork.WithTimeout(ctx, clock, d)` gives a context deadline driven by the fake clock.
+
+### testing/synctest
+
+Go 1.25 made `testing/synctest` stable. Inside `synctest.Test`, the `time` package runs on a fake clock that advances when every goroutine in the test is blocked, so code under test does not need a `Clock` parameter. `synctest.Wait()` replaces `BlockUntilContext`. Consider it for new packages that don't take a clock yet; keep clockwork where the code already injects one.
 
 ## Shape
 

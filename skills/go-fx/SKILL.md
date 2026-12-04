@@ -55,7 +55,7 @@ Use `fxtest.New` / `RequireStart` / `RequireStop` only when the lifecycle itself
 
 ## Full Worked Example
 
-A complete compiling skeleton — `main.go`, config, slog, a group-collected router, HTTP server lifecycle, and a test that never boots fx: [references/fx-wiring.md](references/fx-wiring.md).
+A service skeleton — `cmd/<binary>/main.go`, config, slog, a group-collected router, HTTP server lifecycle, and a test that never boots fx: [references/fx-wiring.md](references/fx-wiring.md).
 
 ## Common Mistakes
 

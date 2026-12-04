@@ -1,11 +1,11 @@
 # fx Wiring Reference
 
-A complete, compiling service skeleton: config, slog, a group-collected router, HTTP server lifecycle, and a test that never boots fx. Every snippet below is from a module that builds, vets clean, passes `go test`, and serves real requests.
+A service skeleton: config, slog, a group-collected router, HTTP server lifecycle, and a test that never boots fx. Imports are omitted after the first file for brevity.
 
 Shape:
 
 ```
-cmd/main.go            — the only place that knows the full component list
+cmd/fxdemo/main.go     — the only place that knows the full component list
 core/config.go         — config provider
 core/logger.go         — *slog.Logger provider
 core/core.go           — RouterSpec, RouterOut, the mux assembler

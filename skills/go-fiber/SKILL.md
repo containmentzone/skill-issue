@@ -12,14 +12,14 @@ Fiber is the escape hatch from `net/http.ServeMux`, not the default. Reach for i
 
 Fiber is built on fasthttp, not `net/http`. That means:
 
-- `fiber.Ctx` is not `http.ResponseWriter` + `*http.Request`. Every stdlib middleware you own stops working.
+- `fiber.Ctx` is not `http.ResponseWriter` + `*http.Request`. v3 route methods accept `http.Handler`, `http.HandlerFunc` and `func(http.ResponseWriter, *http.Request)` directly, and the `middleware/adaptor` package converts `func(http.Handler) http.Handler` middleware. Both convert every request between fasthttp and `net/http`, which costs the throughput Fiber was chosen for. Use them for low-traffic routes (an internal admin handler, an existing auth layer during migration), not on the hot path. Fiber ships its own `pprof`, `healthcheck` and `requestid` middleware, so those need no adaptor.
 - `httptest.NewRecorder` does not apply. Testing goes through `app.Test(req)` instead.
-- Any library taking an `http.Handler` — OTel instrumentation, oauth middleware, pprof, your existing auth layer — needs a Fiber-specific port or an adaptor.
-- fasthttp reuses request objects. **A `[]byte` or string from the context is only valid for that request**; retaining one past the handler gives you another request's data. Use `utils.CopyString` or `c.Bind()` into a struct when holding on to anything.
+- OTel instrumentation, oauth middleware and similar libraries need a Fiber-specific port (check `gofiber/contrib`) or the adaptor, with the cost above.
+- fasthttp reuses request objects. **A `[]byte` or string from the context is only valid for that request**; retaining one past the handler gives you another request's data. Copy with `utils.CopyString` (`github.com/gofiber/utils/v2`) or `c.Bind()` into a struct when holding on to anything. `fiber.Config{Immutable: true}` makes every context value safe to retain, at an allocation per access.
 
 That last one is a real data-leak class of bug, not a style note. It is the main reason this is not the house default.
 
-Never mix Fiber and `net/http` routing in one binary.
+Do not run a Fiber app and a `net/http` server side by side in one binary. Mount adapted `net/http` handlers into the Fiber app instead.
 
 ## v3, Not v2
 
@@ -92,7 +92,7 @@ func NewFiberServer(lc fx.Lifecycle, shutdown fx.Shutdowner, app *fiber.App, cfg
 
 ## Testing
 
-`httptest` is out; use `app.Test`:
+`httptest.NewRecorder` is out; build the request with `httptest.NewRequest` and pass it to `app.Test`:
 
 ```go
 req := httptest.NewRequest(http.MethodGet, "/v1/repositories/1", nil)

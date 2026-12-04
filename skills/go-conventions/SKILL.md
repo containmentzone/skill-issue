@@ -6,7 +6,7 @@ user-invocable: false
 
 # Go Conventions
 
-One blessed choice per concern, stdlib first. Deviating is allowed but must be justified in the PR description, not silently.
+One blessed choice per concern. Lean towards the stdlib: it is the preferred direction, not a hard boundary, and the defaults below include third-party modules where the stdlib has no good answer. Deviating is allowed but must be justified in the PR description, not silently.
 
 ## Quick Reference
 
