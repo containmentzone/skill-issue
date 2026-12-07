@@ -84,31 +84,35 @@ A concern found mid-task goes in `llm/todo.md` inside the repository's git direc
 
 Resolve the path with `git rev-parse --git-common-dir`, then append `/llm/todo.md`. In a normal clone that is `.git/llm/todo.md`. In a linked worktree, `.git` is a file, and the common directory is the main clone's `.git`, so every worktree writes to the same list. Create `llm/` and the file if they are missing.
 
-The file lives inside the git directory, so it is never tracked or committed, and one list is shared by every branch and worktree of the repository. A parked item stays visible after a branch switch. Write each item so it makes sense on any branch: name the branch when the concern only applies to one.
+The file lives inside the git directory, so it is never tracked or committed, and one list is shared by every branch and worktree of the repository. A parked item stays visible after a branch switch. Write each item so it makes sense on any branch. When a concern only applies to one branch, give the item a branch segment.
 
 The file follows this grammar:
 
 ```
 file   = { item }
 item   = "- " [ refs " " ] text "\n"
-refs   = issue [ pr ] | pr
+refs   = [ issue ] [ branch ] [ pr ]    (at least one segment)
 issue  = "[issue #" number "]"
+branch = "[branch " [ remote "/" ] name "]"
 pr     = "[pr #" number "]"
 ```
 
 - The file is one unordered Markdown list, one item per line. It has no headings or other content.
 - A new item goes at the end of the list.
 - When an issue is filed for an item, prefix the item with `[issue #<n>]`.
-- When a PR is opened for an item, prefix the item with `[pr #<n>]`. An item that already has an issue prefix keeps it, and the PR prefix follows it: `[issue #14][pr #17]`.
+- When a concern only applies to one branch, prefix the item with `[branch <name>]`. For a branch that is checked out locally, use the local name: `[branch fix-slog]`. For a branch that exists only on a remote, put the remote name in front: `[branch origin/fix-slog]`. Once that branch is checked out locally, change the segment to the local name.
+- When a PR is opened for an item, prefix the item with `[pr #<n>]`.
+- Segments keep the order issue, branch, PR. A segment added later goes in its place in that order, and existing segments stay: `[issue #14][branch fix-cookie][pr #17]`.
 - When an item's PR is merged, delete the item, whichever branch the PR was merged into.
 - When an item has an issue and no PR, delete the item once the issue is closed.
 
 ```
 - [pr #42] auth.spec.ts has no coverage for expired tokens
-- [issue #14][pr #17] session cookie lacks SameSite in middleware.go:31
+- [issue #14][branch fix-cookie][pr #17] session cookie lacks SameSite in middleware.go:31
 - [issue #20] retry loop in worker.go:140 has no backoff
 - unused import in store.go:12
-- feature/billing: invoice total rounds before tax in invoice.go:88
+- [branch feature/billing] invoice total rounds before tax in invoice.go:88
+- [branch origin/release-2.3] changelog entry for 2.3.1 is missing
 ```
 
 Then keep going on the current task. Do not act on a parked item unless the reader asks. Mention at most one parked item per response, in one clause, at the end.
