@@ -80,15 +80,28 @@ Good: "Fixed the nil deref at `store.go:88`. Parked: unused import in the same f
 
 ### 6. Park concerns, do not chase them
 
-A concern found mid-task goes in `llm/todo.md` inside the repository's git directory, one line, with a `file:line` where one applies. Append only.
+A concern found mid-task goes in `llm/todo.md` inside the repository's git directory, as one list item, with a `file:line` where one applies.
 
 Resolve the path with `git rev-parse --git-common-dir`, then append `/llm/todo.md`. In a normal clone that is `.git/llm/todo.md`. In a linked worktree, `.git` is a file, and the common directory is the main clone's `.git`, so every worktree writes to the same list. Create `llm/` and the file if they are missing.
 
 The file lives inside the git directory, so it is never tracked or committed, and one list is shared by every branch and worktree of the repository. A parked item stays visible after a branch switch. Write each item so it makes sense on any branch: name the branch when the concern only applies to one.
 
+The file follows this grammar:
+
 ```
+file = { item }
+item = "- " [ "[#" prnum "] " ] text "\n"
+```
+
+- The file is one unordered Markdown list, one item per line. It has no headings or other content.
+- A new item goes at the end of the list.
+- When a PR is opened for an item, prefix the item with `[#<prnum>] `, where `<prnum>` is the PR number.
+- When that PR is merged, delete the item, whichever branch the PR was merged into.
+
+```
+- [#42] auth.spec.ts has no coverage for expired tokens
 - unused import in store.go:12
-- auth.spec.ts has no coverage for expired tokens
+- feature/billing: invoice total rounds before tax in invoice.go:88
 ```
 
 Then keep going on the current task. Do not act on a parked item unless the reader asks. Mention at most one parked item per response, in one clause, at the end.
