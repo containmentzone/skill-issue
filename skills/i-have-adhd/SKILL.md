@@ -89,17 +89,24 @@ The file lives inside the git directory, so it is never tracked or committed, an
 The file follows this grammar:
 
 ```
-file = { item }
-item = "- " [ "[#" prnum "] " ] text "\n"
+file   = { item }
+item   = "- " [ refs " " ] text "\n"
+refs   = issue [ pr ] | pr
+issue  = "[issue #" number "]"
+pr     = "[pr #" number "]"
 ```
 
 - The file is one unordered Markdown list, one item per line. It has no headings or other content.
 - A new item goes at the end of the list.
-- When a PR is opened for an item, prefix the item with `[#<prnum>] `, where `<prnum>` is the PR number.
-- When that PR is merged, delete the item, whichever branch the PR was merged into.
+- When an issue is filed for an item, prefix the item with `[issue #<n>]`.
+- When a PR is opened for an item, prefix the item with `[pr #<n>]`. An item that already has an issue prefix keeps it, and the PR prefix follows it: `[issue #14][pr #17]`.
+- When an item's PR is merged, delete the item, whichever branch the PR was merged into.
+- When an item has an issue and no PR, delete the item once the issue is closed.
 
 ```
-- [#42] auth.spec.ts has no coverage for expired tokens
+- [pr #42] auth.spec.ts has no coverage for expired tokens
+- [issue #14][pr #17] session cookie lacks SameSite in middleware.go:31
+- [issue #20] retry loop in worker.go:140 has no backoff
 - unused import in store.go:12
 - feature/billing: invoice total rounds before tax in invoice.go:88
 ```
