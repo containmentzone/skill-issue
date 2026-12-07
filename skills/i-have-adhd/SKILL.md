@@ -1,6 +1,6 @@
 ---
 name: i-have-adhd
-description: 'Shape output and work for a reader with ADHD: lead with the next action, edit in reviewable chunks, one concern per change set, park stray concerns in TODO-llm.txt, restate state across turns, give specific time estimates. Invoke with /skill-issue:i-have-adhd; stays on until "stop adhd mode".'
+description: 'Shape output and work for a reader with ADHD: lead with the next action, edit in reviewable chunks, one concern per change set, park stray concerns in .git/llm/todo.md, restate state across turns, give specific time estimates. Invoke with /skill-issue:i-have-adhd; stays on until "stop adhd mode".'
 disable-model-invocation: true
 license: MIT
 metadata:
@@ -80,13 +80,35 @@ Good: "Fixed the nil deref at `store.go:88`. Parked: unused import in the same f
 
 ### 6. Park concerns, do not chase them
 
-A concern found mid-task goes in `TODO-llm.txt` at the repo root, one line, with a `file:line` where one applies. Append only.
+A concern found mid-task goes in `llm/todo.md` inside the repository's git directory, as one list item, with a `file:line` where one applies.
 
-Create the file if it is missing. On creation only, add `TODO-llm.txt` to `.git/info/exclude`, so it is ignored locally and never arrives in a commit the reader did not ask for. The reader opts in by deleting that line. Do not touch the tracked `.gitignore`, and do not re-add the exclude if the file already exists.
+Resolve the path with `git rev-parse --git-common-dir`, then append `/llm/todo.md`. In a normal clone that is `.git/llm/todo.md`. In a linked worktree, `.git` is a file, and the common directory is the main clone's `.git`, so every worktree writes to the same list. Create `llm/` and the file if they are missing.
+
+The file lives inside the git directory, so it is never tracked or committed, and one list is shared by every branch and worktree of the repository. A parked item stays visible after a branch switch. Write each item so it makes sense on any branch: name the branch when the concern only applies to one.
+
+The file follows this grammar:
 
 ```
+file   = { item }
+item   = "- " [ refs " " ] text "\n"
+refs   = issue [ pr ] | pr
+issue  = "[issue #" number "]"
+pr     = "[pr #" number "]"
+```
+
+- The file is one unordered Markdown list, one item per line. It has no headings or other content.
+- A new item goes at the end of the list.
+- When an issue is filed for an item, prefix the item with `[issue #<n>]`.
+- When a PR is opened for an item, prefix the item with `[pr #<n>]`. An item that already has an issue prefix keeps it, and the PR prefix follows it: `[issue #14][pr #17]`.
+- When an item's PR is merged, delete the item, whichever branch the PR was merged into.
+- When an item has an issue and no PR, delete the item once the issue is closed.
+
+```
+- [pr #42] auth.spec.ts has no coverage for expired tokens
+- [issue #14][pr #17] session cookie lacks SameSite in middleware.go:31
+- [issue #20] retry loop in worker.go:140 has no backoff
 - unused import in store.go:12
-- auth.spec.ts has no coverage for expired tokens
+- feature/billing: invoice total rounds before tax in invoice.go:88
 ```
 
 Then keep going on the current task. Do not act on a parked item unless the reader asks. Mention at most one parked item per response, in one clause, at the end.
