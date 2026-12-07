@@ -1,6 +1,6 @@
 ---
 name: i-have-adhd
-description: 'Shape output and work for a reader with ADHD: lead with the next action, edit in reviewable chunks, one concern per change set, park stray concerns in TODO-llm.txt, restate state across turns, give specific time estimates. Invoke with /skill-issue:i-have-adhd; stays on until "stop adhd mode".'
+description: 'Shape output and work for a reader with ADHD: lead with the next action, edit in reviewable chunks, one concern per change set, park stray concerns in .git/llm/todo.md, restate state across turns, give specific time estimates. Invoke with /skill-issue:i-have-adhd; stays on until "stop adhd mode".'
 disable-model-invocation: true
 license: MIT
 metadata:
@@ -80,9 +80,11 @@ Good: "Fixed the nil deref at `store.go:88`. Parked: unused import in the same f
 
 ### 6. Park concerns, do not chase them
 
-A concern found mid-task goes in `TODO-llm.txt` at the repo root, one line, with a `file:line` where one applies. Append only.
+A concern found mid-task goes in `llm/todo.md` inside the repository's git directory, one line, with a `file:line` where one applies. Append only.
 
-Create the file if it is missing. On creation only, add `TODO-llm.txt` to `.git/info/exclude`, so it is ignored locally and never arrives in a commit the reader did not ask for. The reader opts in by deleting that line. Do not touch the tracked `.gitignore`, and do not re-add the exclude if the file already exists.
+Resolve the path with `git rev-parse --git-common-dir`, then append `/llm/todo.md`. In a normal clone that is `.git/llm/todo.md`. In a linked worktree, `.git` is a file, and the common directory is the main clone's `.git`, so every worktree writes to the same list. Create `llm/` and the file if they are missing.
+
+The file lives inside the git directory, so it is never tracked or committed, and one list is shared by every branch and worktree of the repository. A parked item stays visible after a branch switch. Write each item so it makes sense on any branch: name the branch when the concern only applies to one.
 
 ```
 - unused import in store.go:12
