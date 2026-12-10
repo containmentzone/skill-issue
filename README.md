@@ -38,6 +38,7 @@ Antigravity does not auto-update plugins installed from a GitHub URL or a local 
 | Skill | Loaded |
 |---|---|
 | `aura-ground-rules` | automatically, when writing code, comments or commits |
+| `council` | automatically when you say "council", or via slash command |
 | `go-conventions` | automatically, for Go routing, package layout and dependency choices |
 | `go-fiber` | automatically, in Fiber services |
 | `go-fx` | automatically, when wiring components with uber fx |
