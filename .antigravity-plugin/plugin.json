@@ -1,0 +1,10 @@
+{
+  "$schema": "https://antigravity.google/schemas/v1/plugin.json",
+  "name": "skill-issue",
+  "description": "aurelia's skill issue collection",
+  "author": {
+    "name": "Aurelia",
+    "email": "git@acuteaura.net"
+  },
+  "repository": "https://github.com/containmentzone/skill-issue"
+}
