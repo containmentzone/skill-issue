@@ -19,7 +19,9 @@ The plugin has no `version` field, so every commit to `main` is a new version. T
 pi install git:github.com/containmentzone/skill-issue
 ```
 
-Add `-l` to install into `.pi/settings.json` for the current project. Run `pi update git:github.com/containmentzone/skill-issue` to pull newer commits from `main`.
+Add `-l` to install into `.pi/settings.json` for the current project.
+
+Pi does not auto-update installed packages. Run `pi update git:github.com/containmentzone/skill-issue` to pull newer commits from `main`. Run `pi update --extensions` to update all installed packages.
 
 ### Antigravity
 
@@ -28,6 +30,8 @@ agy plugin install https://github.com/containmentzone/skill-issue
 ```
 
 The command installs the plugin into `~/.gemini/config/plugins/skill-issue`. From a local clone, run `agy plugin install .`.
+
+Antigravity does not auto-update plugins installed from a GitHub URL or a local path. Re-run `agy plugin install https://github.com/containmentzone/skill-issue` to replace the installed copy with the latest commit.
 
 ## Skills
 
